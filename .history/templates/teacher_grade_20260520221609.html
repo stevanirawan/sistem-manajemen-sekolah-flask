@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Nilai</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="container py-5">
+
+        <div class="d-flex justify-content-between mb-4">
+            <h1 class="text-white">
+                Input Nilai Siswa
+            </h1>
+
+            <a href="/teacher-page" class="btn btn-light">
+                Kembali
+            </a>
+        </div>
+
+        <div class="card table-card p-4">
+
+            <table class="table table-dark table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Nama Siswa</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Nilai</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+                    <tr>
+
+                        <form action="/save-grade" method="POST">
+
+                            <td>
+                                {{ student.username }}
+
+                                <input type="hidden"
+                                       name="student_id"
+                                       value="{{ student.id }}">
+                            </td>
+
+                            <td>
+                                <input type="text"
+                                       name="subject"
+                                       class="form-control"
+                                       placeholder="Contoh: Matematika"
+                                       required>
+                            </td>
+
+                            <td>
+                                <input type="number"
+                                       name="score"
+                                       class="form-control"
+                                       placeholder="Input nilai"
+                                       required>
+                            </td>
+
+                            <td>
+                                <button type="submit"
+                                        class="btn btn-success">
+                                    Simpan
+                                </button>
+                            </td>
+
+                        </form>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
